@@ -1,0 +1,239 @@
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  width: min(1120px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+  align-items: center;
+  gap: clamp(48px, 9vw, 128px);
+}
+
+.app-shell::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, #1c252d 0, transparent 42%),
+    #111519;
+  transition: background 500ms ease;
+  content: '';
+}
+
+.app-shell--hypervigilance::before {
+  background:
+    radial-gradient(ellipse at 20% 50%, #240c10 0, transparent 48%),
+    #08090b;
+}
+
+.eye-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.eye-status,
+.eye-caption,
+.eyebrow {
+  color: #78838d;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.eye-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b7c0c8;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #79d6a0;
+  box-shadow: 0 0 10px #79d6a088;
+}
+
+.status-indicator--hypervigilance {
+  background: #ff3434;
+  box-shadow: 0 0 12px #ff3434;
+  animation: status-pulse 650ms infinite alternate;
+}
+
+.status-indicator--success {
+  background: #54f59a;
+  box-shadow: 0 0 14px #54f59a;
+}
+
+.eye-caption {
+  font-size: 10px;
+}
+
+.login-panel {
+  width: 100%;
+  padding: clamp(28px, 5vw, 48px);
+  border: 1px solid #384149;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #1d2329, #15191e);
+  box-shadow: 0 20px 60px #0005, inset 0 1px #ffffff08;
+  transition: background 500ms ease, border-color 500ms ease, box-shadow 500ms ease;
+}
+
+.app-shell--hypervigilance .login-panel {
+  border-color: #4a252b;
+  background: linear-gradient(145deg, #171316, #0d0b0d);
+  box-shadow: 0 20px 60px #0009, inset 0 1px #ff51510a;
+}
+
+.app-shell--hypervigilance .login-form input {
+  border-color: #49383b;
+  background-color: #0c0a0c;
+}
+
+.app-shell--hypervigilance .login-form input:focus {
+  border-color: #9e444d;
+  box-shadow: 0 0 0 3px #d8324226;
+}
+
+.app-shell--hypervigilance .login-form button {
+  border-color: #7d343d;
+  background: #35171c;
+  color: #f1dfe1;
+}
+
+.app-shell--hypervigilance .login-form button:hover {
+  background: #492027;
+}
+
+.eyebrow {
+  margin-bottom: 18px;
+  color: #91a0ad;
+}
+
+.login-panel h1 {
+  color: #f0f3f5;
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.login-description {
+  margin-top: 10px;
+  color: #9aa5ae;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 32px;
+}
+
+.login-form label {
+  margin: 0 0 8px;
+  color: #d3d9de;
+  font-size: 13px;
+}
+
+.login-form input {
+  width: 100%;
+  height: 48px;
+  margin-bottom: 22px;
+  padding: 0 14px;
+  border: 1px solid #414a53;
+  border-radius: 6px;
+  outline: none;
+  background: #111519;
+  color: #f3f5f7;
+  font: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.login-form input::placeholder {
+  color: #66717b;
+}
+
+.login-form input:focus {
+  border-color: #9aaab7;
+  box-shadow: 0 0 0 3px #aab8c01f;
+}
+
+.login-form button {
+  height: 48px;
+  border: 1px solid #d4dce2;
+  border-radius: 6px;
+  background: #dce2e7;
+  color: #171c20;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.login-form button:hover {
+  background: #ffffff;
+}
+
+.login-form button:active {
+  transform: translateY(1px);
+}
+
+.login-feedback {
+  min-height: 20px;
+  margin-top: 14px;
+  color: #8de0ad;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.login-feedback--error {
+  color: #ff8585;
+}
+
+.login-feedback--success {
+  color: #8de0ad;
+}
+
+@keyframes status-pulse {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(520px, 100%);
+    padding: 36px 22px;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .eye-panel {
+    gap: 18px;
+  }
+
+  .login-panel {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-shell {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
